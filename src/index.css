@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-acid-lime: #CCFF00;
+  --color-hyper-violet: #8B5CF6;
+  --color-primary: #CCFF00;
+  --color-on-primary: #09090B;
+  --color-primary-container: #283500;
+  --color-on-primary-container: #DAFF6E;
+  --color-secondary: #8B5CF6;
+  --color-on-secondary: #09090B;
+  --color-secondary-container: #5516BE;
+  --color-on-secondary-container: #FFFFFF;
+  --color-surface: #09090B;
+  --color-on-surface: #FAFAFA;
+  --color-surface-container-low: #0F0F12;
+  --color-surface-container: #141417;
+  --color-surface-container-high: #1C1C21;
+  --color-on-surface-variant: #A1A1AA;
+  --color-outline: #27272A;
+  --color-outline-variant: #3F3F46;
+  --color-error: #FF5449;
+  --color-on-error: #09090B;
+  --color-success: #CCFF00;
+  --color-on-success: #09090B;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-headline: "Barlow Condensed", sans-serif;
+  --font-title: "Barlow Condensed", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Reddit Mono", monospace;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-timing-function-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-size: 88px;
+    line-height: 84px;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+  }
+  .text-display-xl-mobile {
+    font-size: 44px;
+    line-height: 44px;
+    letter-spacing: -0.75px;
+    font-weight: 800;
+  }
+  .text-display-lg {
+    font-size: 56px;
+    line-height: 56px;
+    letter-spacing: -1px;
+    font-weight: 800;
+  }
+  .text-display-lg-mobile {
+    font-size: 32px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .text-headline-lg {
+    font-size: 40px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-headline-lg-mobile {
+    font-size: 28px;
+    line-height: 30px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-title-lg {
+    font-size: 22px;
+    line-height: 26px;
+    letter-spacing: 0.25px;
+    font-weight: 700;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.75px;
+    font-weight: 600;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.halftone-bg {
+  background-image: radial-gradient(rgba(250, 250, 250, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.halftone-lime {
+  background-image: radial-gradient(rgba(204, 255, 0, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

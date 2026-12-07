@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACKLIST // 50 Guilds in 15 Days — Free Fire Challenge Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19f9a1fe17aedc4b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'acid-lime': '#CCFF00',
+        'hyper-violet': '#8B5CF6',
+        'primary': '#CCFF00',
+        'on-primary': '#09090B',
+        'primary-container': '#283500',
+        'on-primary-container': '#DAFF6E',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#09090B',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-container-low': '#0F0F12',
+        'surface-container': '#141417',
+        'surface-container-high': '#1C1C21',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#27272A',
+        'outline-variant': '#3F3F46',
+        'error': '#FF5449',
+        'on-error': '#09090B',
+        'success': '#CCFF00',
+        'on-success': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Reddit Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '84px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&amp;family=Commissioner:wght@400;500;600;700&amp;family=Reddit+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .halftone-bg {
+      background-image: radial-gradient(rgba(250, 250, 250, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .halftone-lime {
+      background-image: radial-gradient(rgba(204, 255, 0, 0.14) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 22s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden halftone-bg">
+
+    <!-- Floating Top Navbar -->
+    <div class="sticky top-4 z-50 px-gutter-md md:px-gutter-lg pt-4 flex justify-center">
+      <nav aria-label="Primary navigation" class="w-full max-w-6xl rounded-full bg-surface-container/85 backdrop-blur-md border-2 border-outline-variant px-gutter-md md:px-gutter-lg py-2.5 shadow-[4px_4px_0px_#000000] flex items-center justify-between gap-gutter-md">
+        <!-- Glitch-style Guild Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 group">
+          <div class="relative w-9 h-9 rounded bg-primary border-2 border-on-primary flex items-center justify-center shadow-[2px_2px_0px_#8B5CF6]">
+            <span class="font-display text-title-lg font-extrabold text-on-primary tracking-tighter">BL</span>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-title-lg text-on-surface uppercase tracking-tight">BLACKLIST!</span>
+            <span class="font-label text-label-sm text-primary uppercase">FF GUILD HUB</span>
+          </div>
+        </a>
+
+        <!-- Quick Links -->
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#tracker" class="font-label text-label-lg text-on-surface-variant hover:text-primary uppercase transition-colors duration-state-change">Tracker</a>
+          <a href="#apply" class="font-label text-label-lg text-on-surface-variant hover:text-primary uppercase transition-colors duration-state-change">Apply</a>
+        </div>
+
+        <!-- Glowing Acid-Lime CTA -->
+        <a href="#apply" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md md:px-gutter-lg py-2 rounded-full bg-primary text-on-primary border-2 border-on-primary shadow-[3px_3px_0px_#FAFAFA] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FAFAFA] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-transform duration-state-change ease-state-change font-label text-label-lg uppercase tracking-wider shrink-0 min-w-0">
+          <span data-design-text-token="label-lg">CHALLENGE US</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+        </a>
+      </nav>
+    </div>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Hero Section -->
+      <section class="w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-12 pb-16 md:pt-20 md:pb-20 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-primary text-on-primary border-2 border-on-primary shadow-[3px_3px_0px_#8B5CF6] font-label text-label-md uppercase tabular-nums -rotate-1">
+            <span class="w-2 h-2 rounded-full bg-on-primary inline-block"></span>
+            <span data-design-text-token="label-md">LIVE SERIES // SEASON 01</span>
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-sm bg-secondary-container text-on-secondary-container border-2 border-secondary font-label text-label-md uppercase rotate-1">
+            4V4 CLASH SQUAD CUSTOMS
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tight text-balance">
+              50 GUILDS.<br>
+              15 DAYS.<br>
+              <span class="text-primary">ZERO MERCY.</span>
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+              Hunting down the most underrated Free Fire squads in the region. No tier-1 orgs, no clout-chasing—just raw 4v4 custom room smoke streamed daily on Shorts. Think your guild can break the streak?
+            </p>
+
+            <!-- Action Row: Copy UID Pill -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <button id="copy-uid-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface-container text-on-surface border-2 border-primary shadow-[4px_4px_0px_#CCFF00] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-surface-container-high active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-transform duration-state-change ease-state-change font-label text-label-lg uppercase tabular-nums">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">content_copy</span>
+                <span id="copy-uid-label" data-design-text-token="label-lg">COPY OUR GUILD UID: 3053263324</span>
+              </button>
+
+              <a href="#tracker" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface-container-high text-on-surface border-2 border-outline-variant hover:border-on-surface transition-colors duration-state-change font-label text-label-lg uppercase">
+                <span>VIEW DEFEATED LIST</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Hero Bento Telemetry Card -->
+          <div class="lg:col-span-4 bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg shadow-[6px_6px_0px_#000000] flex flex-col gap-gutter-md halftone-lime">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">SERIES TELEMETRY</span>
+              <span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">ACTIVE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-container-low border border-outline-variant rounded p-3">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">STREAK</p>
+                <p class="font-display text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">4 - 0</p>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-3">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">DAYS LEFT</p>
+                <p class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">11 DAYS</p>
+              </div>
+            </div>
+            <div class="pt-1">
+              <p class="font-body text-body-md text-on-surface-variant">Daily 3-4 custom matches. Subscribers get priority bracket slots.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Glowing Challenge Progress Bar -->
+        <div class="bg-surface-container border-2 border-primary rounded-md p-gutter-md md:p-gutter-lg shadow-[4px_4px_0px_#CCFF00] flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg text-on-surface uppercase tabular-nums">4 / 50 GUILDS DEFEATED (DAY 4)</span>
+            </div>
+            <span class="font-label text-label-md text-primary uppercase tabular-nums">8% COMPLETE · 46 SLOTS REMAINING</span>
+          </div>
+          <div class="w-full h-5 rounded-full bg-surface-container-low border-2 border-outline-variant overflow-hidden p-0.5">
+            <div class="h-full rounded-full bg-primary shadow-[0_0_16px_#CCFF00]" style="width: 12%; min-width: 48px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diagonal Scrolling Marquee Warning Tape -->
+      <div class="w-full py-6 overflow-hidden">
+        <div class="bg-primary text-on-primary border-y-2 border-on-primary py-3 -rotate-1 scale-105 shadow-[0_4px_0px_#8B5CF6]">
+          <div class="marquee-track font-label text-label-lg uppercase tracking-widest">
+            <span class="px-6">UNDERRATED TALENT ONLY // NO CAMPERS // SUBSCRIBERS GET PRIORITY // DROP YOUR UID //</span>
+            <span class="px-6">UNDERRATED TALENT ONLY // NO CAMPERS // SUBSCRIBERS GET PRIORITY // DROP YOUR UID //</span>
+            <span class="px-6">UNDERRATED TALENT ONLY // NO CAMPERS // SUBSCRIBERS GET PRIORITY // DROP YOUR UID //</span>
+            <span class="px-6">UNDERRATED TALENT ONLY // NO CAMPERS // SUBSCRIBERS GET PRIORITY // DROP YOUR UID //</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Grid: Live Match Tracker & Wall of Fame -->
+      <section id="tracker" class="w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-2">
+            <span class="inline-flex w-fit items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-primary uppercase">
+              MACRO LIVE
+            </span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">
+              LIVE MATCH TRACKER
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md">
+            Every guild defeated in the 50-guild gauntlet is logged here with verified UIDs and full YouTube Shorts recaps.
+          </p>
+        </div>
+
+        <!-- 3-Column Bento Card Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Featured Highlight Bento Card (Spans all 3 cols on desktop) -->
+          <article data-component-id="card-featured-match" data-component-type="card" data-component-variant="action" class="md:col-span-3 bg-surface-container border-2 border-primary rounded-md overflow-hidden shadow-[6px_6px_0px_#CCFF00]">
+            <div class="relative h-72 md:h-96 w-full overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB42gMIGkXp8Yje7_YAy91qigUmQQSzB7TS1WKhTmZg2QvF9cRK04hz1EziUhCqusuDxXhVbGE690xZDpIkgdTK7HYPZyvj1D7FpBPnZuuzXoEkJixU5MWbQ48J-g-Qut_gJLAeb597KVN5--r6aTkuCMRVIP4Wp-mUYcj6eT8eYbKqfxPnO1pzU-DEF4wX-IpwUFMycY0_afekDJiG-qqgQcoQjwFTuqhEc744dkrqje4qmAw5wcL97l2O0Q" alt="Day 04 featured clash squad match highlight — BLACKLIST vs FEDRA!" class="w-full h-full object-cover object-center" data-stitch-original-src="f0b59285092a72fa===../../images/match_banner_fedra.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/55 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-surface/85 via-surface/25 to-transparent"></div>
+
+              <!-- Top Overlay Badges -->
+              <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary border border-on-primary font-label text-label-md uppercase tabular-nums">DAY 04</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-surface-container/90 text-on-surface border border-outline-variant font-label text-label-md uppercase">LATEST CLASH</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container/90 text-primary border border-primary font-label text-label-md uppercase">BERMUDA // 4V4 CUSTOM</span>
+              </div>
+
+              <!-- Bottom Overlay Info & CTA -->
+              <div class="absolute bottom-5 left-5 right-5 flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1 max-w-xl">
+                  <h3 class="font-display text-display-lg-mobile md:text-headline-lg text-on-surface uppercase">FEDRA!</h3>
+                  <p class="font-label text-label-md text-on-surface-variant tabular-nums">GUILD UID: 3062901844</p>
+                  <p class="font-body text-body-md text-on-surface mt-1">
+                    Clutch 6-5 victory. Deciding final round won with 71% squad headshot accuracy.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                  <span class="px-3.5 py-2 rounded-sm bg-primary text-on-primary border-2 border-on-primary font-label text-label-lg uppercase tabular-nums">6 - 5 WIN</span>
+                  <button type="button" data-short-title="DAY 04 // BLACKLIST vs FEDRA! (6 - 5 WIN)" class="watch-short-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary border-2 border-on-primary shadow-[3px_3px_0px_#FAFAFA] font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change">
+                    <span>WATCH SHORT ↗</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Defeated Guild Card: DAY 03 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg shadow-[4px_4px_0px_#000000] hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tabular-nums">DAY 03</span>
+                <span class="font-label text-label-lg text-primary uppercase tabular-nums">6 - 3 WIN</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-display text-headline-md text-on-surface uppercase">1n FORCE</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums mt-1">UID: 3074519022</p>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Dominant 6-3 win. Closed out in nine rounds with 69% squad headshot accuracy.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">BERMUDA // 4V4</span>
+              <button type="button" data-short-title="DAY 03 // BLACKLIST vs 1n FORCE (6 - 3 WIN)" class="watch-short-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+                <span>WATCH SHORT ↗</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Defeated Guild Card: DAY 02 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg shadow-[4px_4px_0px_#000000] hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tabular-nums">DAY 02</span>
+                <span class="font-label text-label-lg text-primary uppercase tabular-nums">6 - 0 WIN</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-display text-headline-md text-on-surface uppercase">TEAM NOIDA</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums mt-1">UID: 3088120491</p>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Flawless 6-0 sweep. Zero rounds dropped with 74% squad headshot accuracy.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">BERMUDA // 4V4</span>
+              <button type="button" data-short-title="DAY 02 // BLACKLIST vs TEAM NOIDA (6 - 0 WIN)" class="watch-short-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+                <span>WATCH SHORT ↗</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Defeated Guild Card: DAY 01 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg shadow-[4px_4px_0px_#000000] hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tabular-nums">DAY 01</span>
+                <span class="font-label text-label-lg text-primary uppercase tabular-nums">6 - 5 WIN</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-display text-headline-md text-on-surface uppercase">FX DIVINE</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums mt-1">UID: 3091847210</p>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Clutch 6-5 victory. Deciding final round won with 68% squad headshot accuracy.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">BERMUDA // 4V4</span>
+              <button type="button" data-short-title="DAY 01 // BLACKLIST vs FX DIVINE (6 - 5 WIN)" class="watch-short-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+                <span>WATCH SHORT ↗</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Open Next Slot Strip (Spans all 3 cols cleanly) -->
+          <article class="md:col-span-3 bg-surface-container-low border-2 border-dashed border-secondary rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md uppercase tabular-nums">DAY 05 // OPEN</span>
+                <span class="font-label text-label-md text-on-surface-variant uppercase">TONIGHT 9 PM</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4">
+                <h3 class="font-display text-headline-md text-on-surface uppercase">YOUR GUILD NEXT?</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  46 slots left in the 15-day hunt. Drop your guild UID below to lock in a custom room.
+                </p>
+              </div>
+            </div>
+            <a href="#apply" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary shadow-[3px_3px_0px_#8B5CF6] font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change shrink-0">
+              <span>CLAIM DAY 05 SLOT</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Interactive Action Hub (Split Section) -->
+      <section id="apply" class="w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-2">
+          <span class="inline-flex w-fit items-center px-2.5 py-1 rounded-sm bg-primary text-on-primary border border-on-primary font-label text-label-md uppercase">
+            STEP INTO THE ARENA
+          </span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">
+            CHALLENGE OR JOIN BLACKLIST
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Card A: Acid-Lime Border — CHALLENGE OUR GUILD -->
+          <div class="bg-surface-container border-2 border-primary rounded-md p-gutter-lg md:p-gutter-xl shadow-[6px_6px_0px_#CCFF00] flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase">RIVAL GUILDS</span>
+                <span class="font-label text-label-sm text-primary uppercase">4V4 CUSTOM ROOM</span>
+              </div>
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mt-1">
+                CHALLENGE OUR GUILD
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Want your underrated squad featured in the 50-Guilds series? Drop your Guild UID and prove you can take a map off BLACKLIST.
+              </p>
+            </div>
+
+            <form class="challenge-form flex flex-col gap-gutter-md" data-form-type="challenge">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface uppercase">LEADER UID</span>
+                  <input type="text" required inputmode="numeric" placeholder="2194827104" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md tabular-nums focus:outline-none focus:border-primary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface uppercase">Guild UID</span>
+                  <input type="text" required inputmode="numeric" placeholder="3099112233" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md tabular-nums focus:outline-none focus:border-primary focus:ring-0">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface uppercase">Instagram / Discord Handle</span>
+                <input type="text" required placeholder="@yourguild_ig or user#0001" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md focus:outline-none focus:border-primary focus:ring-0">
+              </label>
+
+              <label class="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
+                <input type="checkbox" required class="w-4 h-4 rounded-sm bg-surface border-2 border-primary text-primary focus:ring-0">
+                <span class="font-body text-body-md text-on-surface">YouTube Subscribed (Subscribers get priority bracket scheduling)</span>
+              </label>
+
+              <label class="flex flex-col items-center justify-center gap-1 p-4 rounded border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">upload_file</span>
+                <span class="font-label text-label-md text-on-surface uppercase">Upload Subscribed Screenshot</span>
+                <span class="font-body text-body-md text-on-surface-variant">PNG or JPG up to 5MB</span>
+                <input type="file" accept="image/*" class="sr-only file-upload-input">
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary border-2 border-on-primary shadow-[4px_4px_0px_#FAFAFA] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change font-label text-label-lg uppercase tracking-wider">
+                <span>LOCK IN GUILD CHALLENGE</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">swords</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Card B: Hyper-Violet Border — GUILD TEST TRIALS -->
+          <div class="bg-surface-container border-2 border-secondary rounded-md p-gutter-lg md:p-gutter-xl shadow-[6px_6px_0px_#8B5CF6] flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md uppercase">SOLO PLAYERS</span>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">RECRUITMENT OPEN</span>
+              </div>
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mt-1">
+                GUILD TEST TRIALS
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Cracked solo player looking for a permanent roster? Drop your UID and prove your aim in tryouts.
+              </p>
+            </div>
+
+            <form class="challenge-form flex flex-col gap-gutter-md" data-form-type="trial">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface uppercase">In-Game Name (IGN)</span>
+                  <input type="text" required placeholder="e.g. BL×SOLO" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md focus:outline-none focus:border-secondary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface uppercase">Player UID</span>
+                  <input type="text" required inputmode="numeric" placeholder="2194827104" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md tabular-nums focus:outline-none focus:border-secondary focus:ring-0">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface uppercase">Instagram / Discord Handle</span>
+                <input type="text" required placeholder="@player_ff or discord#9999" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md focus:outline-none focus:border-secondary focus:ring-0">
+              </label>
+
+              <label class="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
+                <input type="checkbox" required class="w-4 h-4 rounded-sm bg-surface border-2 border-secondary text-secondary focus:ring-0">
+                <span class="font-body text-body-md text-on-surface">YouTube Subscribed (Required for trial room invite)</span>
+              </label>
+
+              <label class="flex flex-col items-center justify-center gap-1 p-4 rounded border-2 border-dashed border-outline-variant hover:border-secondary bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-on-surface text-title-lg" aria-hidden="true">add_photo_alternate</span>
+                <span class="font-label text-label-md text-on-surface uppercase">Upload Subscribed Screenshot</span>
+                <span class="font-body text-body-md text-on-surface-variant">PNG or JPG up to 5MB</span>
+                <input type="file" accept="image/*" class="sr-only file-upload-input">
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary shadow-[4px_4px_0px_#8B5CF6] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change font-label text-label-lg uppercase tracking-wider">
+                <span>APPLY FOR GUILD TRIALS</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t-2 border-outline bg-surface-container-low mt-12">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-primary uppercase">BLACKLIST // 50 GUILDS IN 15 DAYS</span>
+          <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+            NO EXCUSES. SEE YOU IN THE CUSTOM ROOM.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Daily Shorts drops at 7 PM IST · Guild UID: <span class="font-label text-on-surface tabular-nums">3053263324</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#shorts" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-primary text-on-primary border-2 border-on-primary shadow-[3px_3px_0px_#FAFAFA] hover:-translate-y-0.5 transition-transform duration-state-change font-label text-label-md uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span>YOUTUBE SHORTS</span>
+          </a>
+          <a href="#instagram" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-surface-container text-on-surface border-2 border-outline-variant hover:border-primary transition-colors duration-state-change font-label text-label-md uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span>INSTAGRAM</span>
+          </a>
+          <a href="#discord" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary shadow-[3px_3px_0px_#8B5CF6] hover:-translate-y-0.5 transition-transform duration-state-change font-label text-label-md uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span>DISCORD</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Toast Notification -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-md bg-primary text-on-primary border-2 border-on-primary shadow-[4px_4px_0px_#8B5CF6] font-label text-label-md uppercase">
+      <span id="toast-text">COPIED TO CLIPBOARD</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer;
+
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      // Copy Guild UID button
+      const copyBtn = document.getElementById('copy-uid-btn');
+      const copyLabel = document.getElementById('copy-uid-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          const uid = '3053263324';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(uid).catch(function () {});
+          }
+          const original = 'COPY OUR GUILD UID: 3053263324';
+          copyLabel.textContent = 'COPIED UID: 3053263324!';
+          showToast('GUILD UID 3053263324 COPIED');
+          setTimeout(function () {
+            copyLabel.textContent = original;
+          }, 2000);
+        });
+      }
+
+      // Role selector pills
+      const rolePills = document.querySelectorAll('.role-pill');
+      rolePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          rolePills.forEach(function (p) {
+            p.classList.remove('border-secondary', 'bg-secondary-container', 'text-on-secondary-container');
+            p.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+          });
+          pill.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+          pill.classList.add('border-secondary', 'bg-secondary-container', 'text-on-secondary-container');
+        });
+      });
+
+      // Watch Short preview buttons
+      document.querySelectorAll('.watch-short-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const title = btn.getAttribute('data-short-title') || 'YOUTUBE SHORT';
+          showToast('OPENING ' + title);
+        });
+      });
+
+      // Form submissions
+      document.querySelectorAll('.challenge-form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const type = form.getAttribute('data-form-type');
+          if (type === 'challenge') {
+            showToast('CHALLENGE LOCKED IN // CHECK DISCORD FOR ROOM ID');
+          } else {
+            showToast('TRIAL APPLICATION SUBMITTED // STAY READY');
+          }
+          form.reset();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

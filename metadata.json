@@ -1,0 +1,8 @@
+{
+  "name": "BLACKLIST // 50-Guild Challenge Hub",
+  "description": "Free Fire 50 Guilds in 15 Days 4v4 Clash Squad challenge tracker, match recaps, guild challenge registration, and solo recruitment trials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

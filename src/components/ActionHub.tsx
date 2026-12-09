@@ -369,7 +369,7 @@ export const ActionHub: React.FC<ActionHubProps> = ({
                 </span>
               </label>
 
-              <button
+               <button
                 type="button"
                 onClick={() => {
                   document.getElementById('rules')?.scrollIntoView({
@@ -377,7 +377,7 @@ export const ActionHub: React.FC<ActionHubProps> = ({
                     block: 'start',
                   });
                 }}
-className="px-3 py-1.5 rounded-sm bg-surface-container-high text-primary border-2 border-primary shadow-[2px_2px_0px_#CCFF00] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-state-change font-label text-label-sm uppercase whitespace-nowrap shrink-0 cursor-pointer"
->
+                className="px-3 py-1.5 rounded-sm bg-surface-container-high text-primary border-2 border-primary shadow-[2px_2px_0px_#CCFF00] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-state-change font-label text-label-sm uppercase whitespace-nowrap shrink-0 cursor-pointer"
+              >
                 RULES ↑
-                </button>
+              </button>

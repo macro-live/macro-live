@@ -349,7 +349,10 @@ export const ActionHub: React.FC<ActionHubProps> = ({
                     {latestChallengeTicket.contactHandle}.
                   </span>
                 </div>
-                <span className="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-primary text-title-lg shrink-0"
+                  aria-hidden="true"
+                >
                   verified
                 </span>
               </div>
@@ -369,7 +372,7 @@ export const ActionHub: React.FC<ActionHubProps> = ({
                 </span>
               </label>
 
-               <button
+              <button
                 type="button"
                 onClick={() => {
                   document.getElementById('rules')?.scrollIntoView({
@@ -381,3 +384,201 @@ export const ActionHub: React.FC<ActionHubProps> = ({
               >
                 RULES ↑
               </button>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmittingChallenge}
+              className="w-full py-3 px-4 rounded bg-primary text-on-primary border-2 border-on-primary shadow-[4px_4px_0px_#141414] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 transition-all duration-state-change font-display text-title-md uppercase cursor-pointer"
+            >
+              {isSubmittingChallenge ? 'LOCKING IN CHALLENGE...' : 'LOCK IN GUILD CHALLENGE'}
+            </button>
+          </form>
+        </div>
+
+        {/* Card B: SOLO GUILD TEST TRIALS */}
+        <div className="bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl shadow-[6px_6px_0px_#2A2A2A] flex flex-col justify-between gap-gutter-lg">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="px-2.5 py-1 rounded-sm bg-surface-container-high text-primary border border-primary font-label text-label-md uppercase">
+                SOLO RECRUITMENT
+              </span>
+              <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                1V4 TRIALS · WIN 2/7
+              </span>
+            </div>
+            <h3 className="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mt-1">
+              SOLO GUILD TEST TRIALS
+            </h3>
+            <p className="font-body text-body-md text-on-surface-variant">
+              Think you have what it takes to wear the BLACKL!ST !! tag? Apply for trials and
+              prove yourself in a 1v4 room.
+            </p>
+          </div>
+
+          <form onSubmit={handleTrialSubmit} noValidate className="flex flex-col gap-gutter-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface uppercase">
+                  In-Game Name (IGN)
+                </span>
+                <input
+                  type="text"
+                  required
+                  value={ign}
+                  onChange={(e) => setIgn(e.target.value)}
+                  placeholder="MACRO_SLAYER"
+                  className="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md focus:outline-none focus:border-primary focus:ring-0"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface uppercase">
+                  Player UID
+                </span>
+                <input
+                  type="text"
+                  required
+                  inputMode="numeric"
+                  value={playerUid}
+                  onChange={(e) => setPlayerUid(e.target.value)}
+                  placeholder="1847293012"
+                  className="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md tabular-nums focus:outline-none focus:border-primary focus:ring-0"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-end">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface uppercase">
+                  Instagram / Discord Handle
+                </span>
+                <input
+                  type="text"
+                  required
+                  value={trialHandle}
+                  onChange={(e) => setTrialHandle(e.target.value)}
+                  placeholder="@yourign_ig or user#0001"
+                  className="w-full px-gutter-md py-2.5 rounded bg-surface-container-low border-2 border-outline-variant text-on-surface placeholder-on-surface-variant font-label text-label-md focus:outline-none focus:border-primary focus:ring-0"
+                />
+              </label>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface uppercase">
+                  Preferred Role
+                </span>
+                <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Preferred Role">
+                  {TRIAL_ROLES.map((role) => {
+                    const active = selectedRole === role;
+                    return (
+                      <button
+                        key={role}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedRole(role)}
+                        className={`py-2 px-2 rounded border-2 font-label text-label-sm uppercase transition-colors duration-state-change cursor-pointer text-center ${
+                          active
+                            ? 'border-primary bg-primary text-on-primary'
+                            : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary'
+                        }`}
+                      >
+                        {role}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <SubscribeGateBox
+              subtitle="Subscribers get priority trial room invites"
+              onStatusChange={setYtSubscribed}
+            />
+
+            {trialError && (
+              <p role="alert" className="font-label text-label-md text-error uppercase">
+                {trialError}
+              </p>
+            )}
+
+            {latestTrialTicket && (
+              <div
+                role="status"
+                className="p-3 rounded bg-primary-container/60 border-2 border-primary flex items-center justify-between gap-3"
+              >
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-label text-label-sm text-primary uppercase">
+                    APPLIED // TICKET {latestTrialTicket.ticketCode}
+                  </span>
+                  <span className="font-body text-body-md text-on-surface truncate">
+                    {latestTrialTicket.primaryId} ({latestTrialTicket.role}) logged. Invites via{' '}
+                    {latestTrialTicket.contactHandle}.
+                  </span>
+                </div>
+                <span
+                  className="material-symbols-outlined text-primary text-title-lg shrink-0"
+                  aria-hidden="true"
+                >
+                  verified
+                </span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmittingTrial}
+              className="w-full py-3 px-4 rounded bg-surface-container-high text-primary border-2 border-primary shadow-[4px_4px_0px_#CCFF00] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 transition-all duration-state-change font-display text-title-md uppercase cursor-pointer"
+            >
+              {isSubmittingTrial ? 'SENDING APPLICATION...' : 'APPLY FOR GUILD TRIALS'}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* Local Session Queue */}
+      {submissions.length > 0 && (
+        <div className="bg-surface-container-low border-2 border-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-label-md text-primary uppercase">
+              YOUR SESSION TICKETS ({submissions.length})
+            </span>
+            <span className="font-label text-label-sm text-on-surface-variant uppercase">
+              SAVED FOR THIS SESSION
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {submissions.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded bg-surface-container border border-outline-variant"
+              >
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <span className="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">
+                    {item.ticketCode}
+                  </span>
+                  <span className="font-label text-label-sm text-on-surface uppercase">
+                    {item.type === 'challenge'
+                      ? `GUILD UID ${item.primaryId} (${item.matchMode})`
+                      : `${item.primaryId} · UID ${item.secondaryId} (${item.role})`}
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface-variant">
+                    · {item.contactHandle} · {item.createdAt}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onRemoveSubmission(item.id)}
+                  className="px-2.5 py-1 rounded-sm border border-outline-variant text-on-surface-variant hover:text-error hover:border-error font-label text-label-sm uppercase cursor-pointer"
+                >
+                  REMOVE
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};

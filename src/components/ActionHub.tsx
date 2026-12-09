@@ -537,7 +537,7 @@ export const ActionHub: React.FC<ActionHubProps> = ({
 
       {/* Local Session Queue */}
       {submissions.length > 0 && (
-        <div className="bg-surface-container-low border-2 border-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-3">
+        <div id="my-queue" className="bg-surface-container-low border-2 border-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <span className="font-label text-label-md text-primary uppercase">
               YOUR SESSION TICKETS ({submissions.length})

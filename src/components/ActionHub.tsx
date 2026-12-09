@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { FORMSPREE_ENDPOINT, SubmissionEntry } from '../data/matches';
+import { SubscribeGateBox } from './SubscribeGateBox';
 
 interface ActionHubProps {
   submissions: SubmissionEntry[];
@@ -12,69 +13,9 @@ interface ActionHubProps {
 const TRIAL_ROLES = ['RUSHER', 'SNIPER', 'IGL', 'SUPPORT'] as const;
 const MATCH_MODES = ['MAC', 'NORMAL'] as const;
 
-interface ScreenshotState {
-  file: File;
-  name: string;
-  sizeLabel: string;
-  previewUrl: string;
-}
-
 async function submitToFormspree(
-  payload: Record<string, string>,
-  file?: File
+  payload: Record<string, string>
 ): Promise<{ ok: boolean; errorMessage?: string }> {
-  // Attempt multipart FormData when a screenshot file is attached
-  if (file) {
-    const formData = new FormData();
-    Object.entries(payload).forEach(([key, value]) => {
-      formData.append(key, value);
-    });
-    formData.append('screenshot', file, file.name);
-
-    const response = await fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-      },
-      body: formData,
-    });
-
-    if (response.ok) {
-      return { ok: true };
-    }
-
-    // Fallback to JSON metadata if Formspree account plan restricts file uploads
-    if (response.status === 400 || response.status === 422) {
-      const jsonRetry = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...payload,
-          screenshot_note: `Attached locally: ${file.name} (${Math.round(file.size / 1024)} KB)`,
-        }),
-      });
-      if (jsonRetry.ok) {
-        return { ok: true };
-      }
-      const errData = await jsonRetry.json().catch(() => null);
-      return {
-        ok: false,
-        errorMessage:
-          errData?.errors?.[0]?.message || 'Submission failed. Please verify your details and try again.',
-      };
-    }
-
-    const errData = await response.json().catch(() => null);
-    return {
-      ok: false,
-      errorMessage:
-        errData?.errors?.[0]?.message || 'Submission failed. Please verify your details and try again.',
-    };
-  }
-
   const response = await fetch(FORMSPREE_ENDPOINT, {
     method: 'POST',
     headers: {
@@ -97,63 +38,31 @@ async function submitToFormspree(
 }
 
 export const ActionHub: React.FC<ActionHubProps> = ({
-  submissions,
   onAddSubmission,
-  onRemoveSubmission,
   onShowToast,
   leaderInputRef,
 }) => {
+  // Shared YouTube gate unlock state
+  const [ytSubscribed, setYtSubscribed] = useState(false);
+
   // Challenge form state
   const [leaderUid, setLeaderUid] = useState('');
   const [guildUid, setGuildUid] = useState('');
   const [challengeHandle, setChallengeHandle] = useState('');
   const [matchMode, setMatchMode] = useState<(typeof MATCH_MODES)[number]>('MAC');
-  const [challengeSubscribed, setChallengeSubscribed] = useState(false);
   const [challengeRulesAgreed, setChallengeRulesAgreed] = useState(false);
-  const [challengeShot, setChallengeShot] = useState<ScreenshotState | null>(null);
   const [challengeError, setChallengeError] = useState<string | null>(null);
   const [isSubmittingChallenge, setIsSubmittingChallenge] = useState(false);
   const [latestChallengeTicket, setLatestChallengeTicket] = useState<SubmissionEntry | null>(null);
-  const challengeFileRef = useRef<HTMLInputElement>(null);
 
   // Trial form state
   const [ign, setIgn] = useState('');
   const [playerUid, setPlayerUid] = useState('');
   const [trialHandle, setTrialHandle] = useState('');
   const [selectedRole, setSelectedRole] = useState<(typeof TRIAL_ROLES)[number]>('RUSHER');
-  const [trialSubscribed, setTrialSubscribed] = useState(false);
-  const [trialShot, setTrialShot] = useState<ScreenshotState | null>(null);
   const [trialError, setTrialError] = useState<string | null>(null);
   const [isSubmittingTrial, setIsSubmittingTrial] = useState(false);
   const [latestTrialTicket, setLatestTrialTicket] = useState<SubmissionEntry | null>(null);
-  const trialFileRef = useRef<HTMLInputElement>(null);
-
-  const handleFilePick = (
-    file: File | undefined,
-    setter: React.Dispatch<React.SetStateAction<ScreenshotState | null>>,
-    errorSetter: React.Dispatch<React.SetStateAction<string | null>>
-  ) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      errorSetter('Please upload a PNG or JPG screenshot image.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      errorSetter('Screenshot must be 5MB or smaller.');
-      return;
-    }
-    errorSetter(null);
-    const reader = new FileReader();
-    reader.onload = () => {
-      setter({
-        file,
-        name: file.name,
-        sizeLabel: `${(file.size / 1024).toFixed(0)} KB`,
-        previewUrl: typeof reader.result === 'string' ? reader.result : '',
-      });
-    };
-    reader.readAsDataURL(file);
-  };
 
   const generateTicket = (prefix: string) =>
     `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -173,8 +82,8 @@ export const ActionHub: React.FC<ActionHubProps> = ({
       setChallengeError('Enter a valid Instagram or Discord handle so we can send Room ID.');
       return;
     }
-    if (!challengeSubscribed) {
-      setChallengeError('Confirm YouTube subscription to lock in priority scheduling.');
+    if (!ytSubscribed) {
+      setChallengeError('Click Subscribe Now on YouTube to unlock priority bracket scheduling.');
       return;
     }
     if (!challengeRulesAgreed) {
@@ -189,21 +98,17 @@ export const ActionHub: React.FC<ActionHubProps> = ({
     const createdAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     try {
-      const result = await submitToFormspree(
-        {
-          _subject: `[BLACKLIST CHALLENGE] ${ticketCode} — Guild UID ${cleanGuild} (${matchMode})`,
-          form_type: 'Guild Challenge (4v4 Custom)',
-          ticket_code: ticketCode,
-          leader_uid: cleanLeader,
-          guild_uid: cleanGuild,
-          match_mode: matchMode,
-          contact_handle: challengeHandle.trim(),
-          youtube_subscribed: 'Yes',
-          rules_agreed: 'Yes',
-          screenshot_filename: challengeShot?.name || 'None attached',
-        },
-        challengeShot?.file
-      );
+      const result = await submitToFormspree({
+        _subject: `[BLACKLIST CHALLENGE] ${ticketCode} — Guild UID ${cleanGuild} (${matchMode})`,
+        form_type: 'Guild Challenge (4v4 Custom)',
+        ticket_code: ticketCode,
+        leader_uid: cleanLeader,
+        guild_uid: cleanGuild,
+        match_mode: matchMode,
+        contact_handle: challengeHandle.trim(),
+        youtube_subscribed: 'Verified via Subscribe Gate',
+        rules_agreed: 'Yes',
+      });
 
       if (!result.ok) {
         setChallengeError(result.errorMessage || 'Could not submit challenge. Please try again.');
@@ -218,21 +123,17 @@ export const ActionHub: React.FC<ActionHubProps> = ({
         secondaryId: cleanLeader,
         contactHandle: challengeHandle.trim(),
         matchMode,
-        screenshotName: challengeShot?.name,
         createdAt,
       };
 
       onAddSubmission(newEntry);
       setLatestChallengeTicket(newEntry);
-      onShowToast(`CHALLENGE LOCKED IN (${ticketCode}) // CHECK DISCORD FOR ROOM ID`);
+      onShowToast(`CHALLENGE LOCKED IN (${ticketCode}) // CHECK HANDLE FOR ROOM ID`);
 
       setLeaderUid('');
       setGuildUid('');
       setChallengeHandle('');
-      setChallengeSubscribed(false);
       setChallengeRulesAgreed(false);
-      setChallengeShot(null);
-      if (challengeFileRef.current) challengeFileRef.current.value = '';
     } catch {
       setChallengeError('Network error while sending challenge. Check your connection and retry.');
     } finally {
@@ -258,8 +159,8 @@ export const ActionHub: React.FC<ActionHubProps> = ({
       setTrialError('Enter your Instagram or Discord handle for trial room invites.');
       return;
     }
-    if (!trialSubscribed) {
-      setTrialError('YouTube subscription is required for trial room invites.');
+    if (!ytSubscribed) {
+      setTrialError('Click Subscribe Now on YouTube to unlock trial room invites.');
       return;
     }
 
@@ -270,20 +171,16 @@ export const ActionHub: React.FC<ActionHubProps> = ({
     const createdAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     try {
-      const result = await submitToFormspree(
-        {
-          _subject: `[BLACKLIST TRIAL] ${ticketCode} — ${ign.trim()} (${selectedRole})`,
-          form_type: 'Solo Guild Test Trials',
-          ticket_code: ticketCode,
-          ign: ign.trim(),
-          player_uid: cleanPlayerUid,
-          preferred_role: selectedRole,
-          contact_handle: trialHandle.trim(),
-          youtube_subscribed: 'Yes',
-          screenshot_filename: trialShot?.name || 'None attached',
-        },
-        trialShot?.file
-      );
+      const result = await submitToFormspree({
+        _subject: `[BLACKLIST TRIAL] ${ticketCode} — ${ign.trim()} (${selectedRole})`,
+        form_type: 'Solo Guild Test Trials',
+        ticket_code: ticketCode,
+        ign: ign.trim(),
+        player_uid: cleanPlayerUid,
+        preferred_role: selectedRole,
+        contact_handle: trialHandle.trim(),
+        youtube_subscribed: 'Verified via Subscribe Gate',
+      });
 
       if (!result.ok) {
         setTrialError(result.errorMessage || 'Could not submit trial application. Please try again.');
@@ -298,7 +195,6 @@ export const ActionHub: React.FC<ActionHubProps> = ({
         secondaryId: cleanPlayerUid,
         contactHandle: trialHandle.trim(),
         role: selectedRole,
-        screenshotName: trialShot?.name,
         createdAt,
       };
 
@@ -309,9 +205,6 @@ export const ActionHub: React.FC<ActionHubProps> = ({
       setIgn('');
       setPlayerUid('');
       setTrialHandle('');
-      setTrialSubscribed(false);
-      setTrialShot(null);
-      if (trialFileRef.current) trialFileRef.current.value = '';
     } catch {
       setTrialError('Network error while sending trial application. Check your connection and retry.');
     } finally {
@@ -429,77 +322,10 @@ export const ActionHub: React.FC<ActionHubProps> = ({
               </div>
             </div>
 
-            <label className="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
-              <input
-                type="checkbox"
-                checked={challengeSubscribed}
-                onChange={(e) => setChallengeSubscribed(e.target.checked)}
-                className="w-4 h-4 rounded-sm bg-surface border-2 border-primary accent-[#CCFF00] text-primary focus:ring-0"
-              />
-              <span className="font-body text-body-md text-on-surface">
-                YouTube Subscribed (Subscribers get priority bracket scheduling)
-              </span>
-            </label>
-
-            {challengeShot ? (
-              <div className="flex items-center justify-between gap-3 p-3 rounded border-2 border-primary bg-surface-container-low">
-                <div className="flex items-center gap-3 min-w-0">
-                  {challengeShot.previewUrl && (
-                    <img
-                      src={challengeShot.previewUrl}
-                      alt="Uploaded subscription proof"
-                      className="w-12 h-12 rounded object-cover border border-outline-variant shrink-0"
-                    />
-                  )}
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-label text-label-md text-primary truncate">
-                      {challengeShot.name}
-                    </span>
-                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                      {challengeShot.sizeLabel} · READY
-                    </span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setChallengeShot(null);
-                    if (challengeFileRef.current) challengeFileRef.current.value = '';
-                  }}
-                  className="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-error hover:text-error uppercase cursor-pointer shrink-0"
-                >
-                  REMOVE
-                </button>
-              </div>
-            ) : (
-              <label
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  handleFilePick(e.dataTransfer.files?.[0], setChallengeShot, setChallengeError);
-                }}
-                className="flex flex-col items-center justify-center gap-1 p-4 rounded border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-low cursor-pointer transition-colors duration-state-change"
-              >
-                <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">
-                  upload_file
-                </span>
-                <span className="font-label text-label-md text-on-surface uppercase">
-                  Upload Subscribed Screenshot
-                </span>
-                <span className="font-body text-body-md text-on-surface-variant">
-                  PNG or JPG up to 5MB
-                </span>
-                <input
-                  ref={challengeFileRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) =>
-                    handleFilePick(e.target.files?.[0], setChallengeShot, setChallengeError)
-                  }
-                  className="sr-only"
-                />
-              </label>
-            )}
+            <SubscribeGateBox
+              subtitle="Subscribers get priority bracket scheduling"
+              onStatusChange={setYtSubscribed}
+            />
 
             {challengeError && (
               <p role="alert" className="font-label text-label-md text-error uppercase">
@@ -662,77 +488,10 @@ export const ActionHub: React.FC<ActionHubProps> = ({
               </div>
             </div>
 
-            <label className="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
-              <input
-                type="checkbox"
-                checked={trialSubscribed}
-                onChange={(e) => setTrialSubscribed(e.target.checked)}
-                className="w-4 h-4 rounded-sm bg-surface border-2 border-secondary accent-[#8B5CF6] text-secondary focus:ring-0"
-              />
-              <span className="font-body text-body-md text-on-surface">
-                YouTube Subscribed (Required for trial room invite)
-              </span>
-            </label>
-
-            {trialShot ? (
-              <div className="flex items-center justify-between gap-3 p-3 rounded border-2 border-secondary bg-surface-container-low">
-                <div className="flex items-center gap-3 min-w-0">
-                  {trialShot.previewUrl && (
-                    <img
-                      src={trialShot.previewUrl}
-                      alt="Uploaded subscription proof"
-                      className="w-12 h-12 rounded object-cover border border-outline-variant shrink-0"
-                    />
-                  )}
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-label text-label-md text-secondary truncate">
-                      {trialShot.name}
-                    </span>
-                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                      {trialShot.sizeLabel} · READY
-                    </span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTrialShot(null);
-                    if (trialFileRef.current) trialFileRef.current.value = '';
-                  }}
-                  className="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-error hover:text-error uppercase cursor-pointer shrink-0"
-                >
-                  REMOVE
-                </button>
-              </div>
-            ) : (
-              <label
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  handleFilePick(e.dataTransfer.files?.[0], setTrialShot, setTrialError);
-                }}
-                className="flex flex-col items-center justify-center gap-1 p-4 rounded border-2 border-dashed border-outline-variant hover:border-secondary bg-surface-container-low cursor-pointer transition-colors duration-state-change"
-              >
-                <span className="material-symbols-outlined text-on-surface text-title-lg" aria-hidden="true">
-                  add_photo_alternate
-                </span>
-                <span className="font-label text-label-md text-on-surface uppercase">
-                  Upload Subscribed Screenshot
-                </span>
-                <span className="font-body text-body-md text-on-surface-variant">
-                  PNG or JPG up to 5MB
-                </span>
-                <input
-                  ref={trialFileRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) =>
-                    handleFilePick(e.target.files?.[0], setTrialShot, setTrialError)
-                  }
-                  className="sr-only"
-                />
-              </label>
-            )}
+            <SubscribeGateBox
+              subtitle="Required for trial room invite"
+              onStatusChange={setYtSubscribed}
+            />
 
             {trialError && (
               <p role="alert" className="font-label text-label-md text-error uppercase">
@@ -750,8 +509,8 @@ export const ActionHub: React.FC<ActionHubProps> = ({
                     CONFIRMED // TICKET {latestTrialTicket.ticketCode}
                   </span>
                   <span className="font-body text-body-md text-on-surface truncate">
-                    {latestTrialTicket.primaryId} ({latestTrialTicket.role}) queued. Invite sent via{' '}
-                    {latestTrialTicket.contactHandle}.
+                    {latestTrialTicket.primaryId} ({latestTrialTicket.secondaryId}) sent. Trial invite
+                    via {latestTrialTicket.contactHandle}.
                   </span>
                 </div>
                 <span className="material-symbols-outlined text-secondary text-title-lg shrink-0" aria-hidden="true">
@@ -763,7 +522,7 @@ export const ActionHub: React.FC<ActionHubProps> = ({
             <button
               type="submit"
               disabled={isSubmittingTrial}
-              className="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary shadow-[4px_4px_0px_#8B5CF6] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 disabled:pointer-events-none transition-transform duration-state-change font-label text-label-lg uppercase tracking-wider cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-secondary text-on-secondary border-2 border-on-secondary shadow-[4px_4px_0px_#FAFAFA] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 disabled:pointer-events-none transition-transform duration-state-change font-label text-label-lg uppercase tracking-wider cursor-pointer"
             >
               <span>
                 {isSubmittingTrial ? 'SUBMITTING TRIAL...' : 'APPLY FOR GUILD TRIALS'}
@@ -775,81 +534,6 @@ export const ActionHub: React.FC<ActionHubProps> = ({
           </form>
         </div>
       </div>
-
-      {/* Active Submissions Queue */}
-      {submissions.length > 0 && (
-        <div
-          id="my-queue"
-          className="bg-surface-container border-2 border-outline-variant rounded-md p-gutter-lg shadow-[4px_4px_0px_#000000] flex flex-col gap-gutter-md"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase">
-                ACTIVE QUEUE
-              </span>
-              <span className="font-label text-label-md text-on-surface-variant uppercase tabular-nums">
-                {submissions.length} CONFIRMED TICKET{submissions.length > 1 ? 'S' : ''}
-              </span>
-            </div>
-            <span className="font-body text-body-md text-on-surface-variant">
-              Room IDs are dispatched via Discord / Instagram 30 mins before match time.
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            {submissions.map((entry) => {
-              const isChallenge = entry.type === 'challenge';
-              return (
-                <div
-                  key={entry.id}
-                  className={`p-4 rounded bg-surface-container-low border-2 flex items-center justify-between gap-3 ${
-                    isChallenge ? 'border-primary/70' : 'border-secondary/70'
-                  }`}
-                >
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span
-                        className={`px-2 py-0.5 rounded-sm font-label text-label-sm uppercase ${
-                          isChallenge
-                            ? 'bg-primary text-on-primary'
-                            : 'bg-secondary-container text-on-secondary-container'
-                        }`}
-                      >
-                        {isChallenge
-                          ? `GUILD CHALLENGE${entry.matchMode ? ` · ${entry.matchMode}` : ''}`
-                          : `TRIAL · ${entry.role || 'SOLO'}`}
-                      </span>
-                      <span className="font-label text-label-md text-on-surface tabular-nums">
-                        {entry.ticketCode}
-                      </span>
-                      <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                        {entry.createdAt}
-                      </span>
-                    </div>
-                    <p className="font-label text-label-md text-on-surface truncate tabular-nums">
-                      {isChallenge
-                        ? `Guild UID: ${entry.primaryId} · Leader: ${entry.secondaryId}`
-                        : `IGN: ${entry.primaryId} · UID: ${entry.secondaryId}`}
-                    </p>
-                    <p className="font-body text-body-md text-on-surface-variant truncate">
-                      Handle: {entry.contactHandle}
-                      {entry.screenshotName ? ` · Proof: ${entry.screenshotName}` : ''}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onRemoveSubmission(entry.id)}
-                    aria-label={`Withdraw ticket ${entry.ticketCode}`}
-                    className="px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-error hover:text-error uppercase cursor-pointer shrink-0"
-                  >
-                    WITHDRAW
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </section>
   );
 };

@@ -38,7 +38,9 @@ async function submitToFormspree(
 }
 
 export const ActionHub: React.FC<ActionHubProps> = ({
+  submissions,
   onAddSubmission,
+  onRemoveSubmission,
   onShowToast,
   leaderInputRef,
 }) => {
@@ -522,18 +524,4 @@ export const ActionHub: React.FC<ActionHubProps> = ({
             <button
               type="submit"
               disabled={isSubmittingTrial}
-              className="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-secondary text-on-secondary border-2 border-on-secondary shadow-[4px_4px_0px_#FAFAFA] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 disabled:pointer-events-none transition-transform duration-state-change font-label text-label-lg uppercase tracking-wider cursor-pointer"
-            >
-              <span>
-                {isSubmittingTrial ? 'SUBMITTING TRIAL...' : 'APPLY FOR GUILD TRIALS'}
-              </span>
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                {isSubmittingTrial ? 'hourglass_top' : 'person_add'}
-              </span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  );
-};
+              className="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg

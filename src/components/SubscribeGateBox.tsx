@@ -8,7 +8,7 @@ interface SubscribeGateBoxProps {
 const STORAGE_KEY = 'macro_live_yt_verified';
 const SYNC_EVENT = 'macro-live-yt-sync';
 const CHANNEL_URL = 'https://www.youtube.com/@macro_amv?sub_confirmation=1';
-const MIN_SECONDS_ON_YT = 4;
+const MIN_SECONDS_ON_YT = 2;
 
 export const SubscribeGateBox: React.FC<SubscribeGateBoxProps> = ({
   subtitle,
@@ -72,14 +72,12 @@ export const SubscribeGateBox: React.FC<SubscribeGateBoxProps> = ({
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        // User left the page to YouTube
         if (!leftTimeRef.current) {
           leftTimeRef.current = Date.now();
         }
         return;
       }
 
-      // User returned to the page
       if (leftTimeRef.current && !unlockProcessedRef.current) {
         const elapsedSeconds = (Date.now() - leftTimeRef.current) / 1000;
         if (elapsedSeconds >= MIN_SECONDS_ON_YT) {

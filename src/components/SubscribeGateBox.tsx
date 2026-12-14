@@ -86,7 +86,7 @@ export const SubscribeGateBox: React.FC<SubscribeGateBoxProps> = ({
           leftTimeRef.current = null;
           setStatus('locked');
           setWarning(
-            `Stay on YouTube for at least ${MIN_SECONDS_ON_YT}s after subscribing, or click "Confirm Subscription" below.`
+            'Subscribe to @macro_amv on YouTube first, then click "I SUBSCRIBED" to unlock.'
           );
         }
       }
@@ -140,67 +140,4 @@ export const SubscribeGateBox: React.FC<SubscribeGateBoxProps> = ({
                 isUnlocked
                   ? 'bg-emerald-400'
                   : isVerifying
-                  ? 'animate-ping bg-amber-400'
-                  : 'bg-red-500'
-              }`}
-            />
-            <p
-              className={`text-xs font-bold uppercase tracking-wider ${
-                isUnlocked ? 'text-emerald-400' : 'text-white'
-              }`}
-            >
-              {isUnlocked
-                ? '✓ YOUTUBE SUBSCRIBED — UNLOCKED'
-                : isVerifying
-                ? 'WAITING FOR YOUTUBE SUBSCRIPTION...'
-                : 'SUBSCRIBE TO MACRO LIVE (@MACRO_AMV)'}
-            </p>
-          </div>
-          <p className="text-[11px] text-zinc-400">
-            {isUnlocked
-              ? 'Verification complete. You can now submit your application.'
-              : subtitle}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <a
-            href={CHANNEL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleLinkClick}
-            className={`rounded px-3.5 py-2 text-center text-xs font-extrabold uppercase tracking-wider transition-all ${
-              isUnlocked
-                ? 'bg-emerald-500 text-black hover:bg-emerald-400'
-                : isVerifying
-                ? 'bg-amber-500 text-black hover:bg-amber-400'
-                : 'bg-red-600 text-white hover:bg-red-500'
-            }`}
-          >
-            {isUnlocked
-              ? 'SUBSCRIBED ✓'
-              : isVerifying
-              ? 'OPEN YOUTUBE ↗'
-              : 'SUBSCRIBE NOW ↗'}
-          </a>
-
-          {!isUnlocked && (isVerifying || Boolean(warning)) && (
-            <button
-              type="button"
-              onClick={markUnlocked}
-              className="rounded border border-emerald-400/70 bg-emerald-950/50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-emerald-300 hover:bg-emerald-900/60 cursor-pointer"
-            >
-              I SUBSCRIBED
-            </button>
-          )}
-        </div>
-      </div>
-
-      {warning && (
-        <p className="mt-2.5 text-[11px] font-semibold tracking-wide text-red-400">
-          {warning}
-        </p>
-      )}
-    </div>
-  );
-};
+                  ? 'animate-ping bg-amber-4

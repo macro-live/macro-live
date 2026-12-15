@@ -112,6 +112,7 @@ export default function App() {
       <main id="top" className="flex-1 flex flex-col">
         <HeroSection defeatedCount={MATCHES.length} onShowToast={showToast} />
         <MarqueeTape />
+        <RulesSection />
         <ActionHub
           submissions={submissions}
           onAddSubmission={handleAddSubmission}
@@ -119,7 +120,6 @@ export default function App() {
           onShowToast={showToast}
           leaderInputRef={leaderInputRef}
         />
-        <RulesSection />
         <MatchTracker
           matches={MATCHES}
           onWatchShort={handleWatchShort}

@@ -371,8 +371,29 @@ export const ActionHub: React.FC<ActionHubProps> = ({
               Guild Test
             </h3>
             <p className="font-body text-body-md text-on-surface-variant">
-              Apply for trials and prove yourself in a 1v4 room to join BLACKL!ST !!.
+              Submit your IGN, UID, and handle to book a 1v4 guild test. Matches are headshot custom rooms
+              played daily from 8 PM to 10 PM IST using M1887, M1014, Desert Eagle, or Woodpecker. Win 2
+              out of 7 rounds to join BLACKL!ST !!.
             </p>
+
+            <div className="mt-2 p-3 rounded bg-surface-container-low border border-outline-variant grid grid-cols-2 gap-2 font-label text-label-sm uppercase">
+              <div>
+                <span className="text-on-surface-variant block">Mode</span>
+                <span className="text-on-surface">1v4 Headshot Custom</span>
+              </div>
+              <div>
+                <span className="text-on-surface-variant block">Goal</span>
+                <span className="text-primary">Win 2 / 7 Rounds</span>
+              </div>
+              <div>
+                <span className="text-on-surface-variant block">Weapons</span>
+                <span className="text-on-surface">M1887 · M1014 · Deagle · Woodpecker</span>
+              </div>
+              <div>
+                <span className="text-on-surface-variant block">Timing</span>
+                <span className="text-on-surface">8 PM – 10 PM IST Daily</span>
+              </div>
+            </div>
           </div>
 
           <form onSubmit={handleTrialSubmit} noValidate className="flex flex-col gap-gutter-md">
